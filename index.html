@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical Thinking Exam | Eissa Ismail</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0061ff;
+            --primary-dark: #60efff;
+            --accent: #00d2ff;
+            --correct: #00c853;
+            --wrong: #ff1744;
+            --bg: #f0f4f8;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: #1a202c;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* ULTRA SMOOTH HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            clip-path: ellipse(150% 100% at 50% 0%);
+            margin-bottom: -50px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            font-weight: 400;
+            animation: fadeInUp 1s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* GLASSMORPHISM SCENARIO CARD */
+        .scenario-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 60px 0 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .scenario-tag {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .scenario-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #2d3748;
+        }
+
+        /* QUESTION CARDS */
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid #edf2f7;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 0.6s forwards;
+        }
+
+        .q-num {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .q-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 2px solid #f1f5f9;
+            padding: 18px 24px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-align: left;
+            color: #4a5568;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            transform: scale(1.02);
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 97, 255, 0.1);
+        }
+
+        /* WRONG AND CORRECT ANIMATIONS */
+        .option.correct {
+            background: #dcfce7 !important;
+            border-color: var(--correct) !important;
+            color: #166534 !important;
+            animation: pulseCorrect 0.5s ease;
+        }
+
+        .option.wrong {
+            background: #fee2e2 !important;
+            border-color: var(--wrong) !important;
+            color: #991b1b !important;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes pulseCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+
+        /* Animations for Entrance */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Critical Thinking Exam</h1>
+    <p>Prepared by Eissa Ismail</p>
+</div>
+
+<div class="container" id="quiz-container">
+    </div>
+
+<footer>
+    &copy; 2025 | Developed for Excellence in Medical Education
+</footer>
+
+<script>
+    const examData = [
+        {
+            type: 'scenario',
+            label: 'Scenario 1: The New Clinic Diagnosis',
+            text: 'A 45-year-old man visits a clinic with a cough. The doctor recently treated five patients with "Flu" that morning. Without asking about the patient\'s weight loss or night sweats, the doctor says, "It’s just the Flu," and prescribes rest. A week later, the patient is diagnosed with Tuberculosis.'
+        },
+        { q: '1. The doctor assumed it was the Flu because he had just seen many similar cases that morning. Which bias is this?', options: ['Anchoring bias', 'Availability bias', 'Confirmation bias', 'Overconfidence bias', 'Gender bias'], correct: 1 },
+        { q: '2. If the doctor only looked for symptoms that proved it was a "Flu" and ignored the patient\'s mention of night sweats, he is showing:', options: ['Confirmation bias', 'Hasty generalization', 'Appeal to authority', 'Post hoc fallacy', 'Framing effect'], correct: 0 },
+        { q: '3. If the doctor had stuck to his first impression of "Flu" even after the patient said he hadn\'t had a fever, this would be:', options: ['Availability bias', 'Blind spot bias', 'Anchoring bias', 'Sunk cost fallacy', 'Groupthink'], correct: 2 },
+        { q: '4. A patient says: "I got a cough after I started using a new soap, so the soap caused my lung infection." This logical error is:', options: ['Strawman fallacy', 'Slip-slope fallacy', 'Post hoc fallacy', 'Hasty generalization', 'Circular reasoning'], correct: 2 },
+        { q: '5. To improve clinical reasoning and avoid these traps, the doctor should:', options: ['Memorize more textbook chapters', 'Practice self-reflection and ask "What else could this be?"', 'Trust his first instinct more often', 'Only listen to the triage nurse', 'Increase the speed of his consultations'], correct: 1 },
+        {
+            type: 'scenario',
+            label: 'Scenario 2: Evaluating a New Treatment',
+            text: 'A medical student is reading about a new herbal tea that claims to cure insomnia. The evidence provided by the manufacturer includes a story from one famous actor, a study on 5 mice, and a summary of 50 different human trials.'
+        },
+        { q: '6. Which of the following represents the "strongest" level of evidence for the student to trust?', options: ["The famous actor's testimonial (Expert opinion)", 'The study on mice (Animal research)', 'A systematic review of the 50 human trials', 'A single case report of one patient', "The student's own personal intuition"], correct: 2 },
+        { q: '7. The "Level 1" highest quality evidence in the hierarchy of EBM is usually:', options: ['Case-control studies', 'Systematic Reviews and Meta-analyses', 'Randomized Controlled Trials (RCTs)', 'Case series', 'Expert committee reports'], correct: 1 },
+        { q: '8. Evidence-Based Medicine (EBM) is a "tripod" that must include:', options: ["Only the doctor’s personal experience", 'Only the highest-level research', 'Research evidence + Clinical expertise + Patient values', 'Pharmaceutical advertisements + Research + Hospital rules', 'Internet blogs + Patient wishes + Expert opinion'], correct: 2 },
+        { q: '9. When a doctor checks if a study has a large enough sample size and used the right methods, which step of EBM is this?', options: ['Ask', 'Acquire (Search)', 'Appraise (Critically evaluate)', 'Apply', 'Assess'], correct: 2 },
+        { q: '10. A study that follows a group of smokers and non-smokers over 10 years to see who develops heart disease is a:', options: ['Case report', 'Cohort study', 'Randomized Controlled Trial', 'Meta-analysis', 'Expert opinion'], correct: 1 },
+        {
+            type: 'scenario',
+            label: 'Scenario 3: The Medical School Debate',
+            text: 'Two students are debating whether "All medical students should have mandatory 8-hour sleep." Student A says, "My friend slept 4 hours and failed his exam, so 4 hours of sleep causes failure." Student B argues using a peer-reviewed study from a medical journal.'
+        },
+        { q: '11. Student A’s argument that one friend\'s experience proves a rule for everyone is a:', options: ['Strawman fallacy', 'Hasty generalization', 'Appeal to authority', 'Slippery slope', 'Ad hominem attack'], correct: 1 },
+        { q: '12. In an academic debate, the "Proposition" team’s role is to:', options: ['Argue against the motion', 'Stay neutral and watch', 'Support and defend the motion', 'Judge who won the debate', 'Manage the timing of the speakers'], correct: 2 },
+        { q: '13. Which of these is a requirement for a "Strong Argument" in a medical debate?', options: ['Speaking very loudly', 'Using emotional stories only', 'Providing claims supported by valid evidence', 'Attacking the opponent\'s personality', 'Repeating the same sentence many times'], correct: 2 },
+        { q: '14. A "Rebuttal" in a debate is best defined as:', options: ['The opening speech of the debate', 'A direct challenge to the opponent\'s argument using facts', 'A personal insult to the other team', 'The final decision made by the judge', 'The topic of the debate'], correct: 1 },
+        { q: '15. Which critical thinking habit allows a student to change their mind when they see better evidence?', options: ['Intellectual stubbornness', 'Intellectual humility', 'Confirmation bias', 'Overconfidence', 'Availability bias'], correct: 1 }
+    ];
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        examData.forEach((item, index) => {
+            if(item.type === 'scenario') {
+                container.innerHTML += `
+                    <div class="scenario-card">
+                        <span class="scenario-tag">${item.label}</span>
+                        <div class="scenario-text">${item.text}</div>
+                    </div>
+                `;
+            } else {
+                const optionsHtml = item.options.map((opt, i) => 
+                    `<button class="option" onclick="checkAnswer(this, ${i}, ${item.correct})">${String.fromCharCode(65+i)}. ${opt}</button>`
+                ).join('');
+
+                container.innerHTML += `
+                    <div class="question-card">
+                        <span class="q-num">Question</span>
+                        <div class="q-text">${item.q}</div>
+                        <div class="options-list">${optionsHtml}</div>
+                    </div>
+                `;
+            }
+        });
+    }
+
+    function checkAnswer(btn, selectedIndex, correctIndex) {
+        const parent = btn.parentElement;
+        const options = parent.querySelectorAll('.option');
+
+        // Disable all options
+        options.forEach(opt => opt.style.pointerEvents = 'none');
+
+        if(selectedIndex === correctIndex) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('wrong');
+            // SHOW THE CORRECT ONE AUTOMATICALLY
+            options[correctIndex].classList.add('correct');
+        }
+    }
+
+    renderQuiz();
+</script>
+
+</body>
+</html>
